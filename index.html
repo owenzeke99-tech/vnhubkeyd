@@ -1,0 +1,674 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VN Hub Key</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --ice: #72eaff;
+    --blue: #149fff;
+    --dark: #050a12;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--dark);
+    color: white;
+    font-family: 'Space Grotesk', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 15% 15%, #07557840, transparent 45%),
+        radial-gradient(ellipse at 90% 85%, #0752a638, transparent 45%),
+        #050a12;
+}
+
+.glow {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(130px);
+    opacity: .3;
+    animation: glowMove 9s ease-in-out infinite alternate;
+}
+
+.glow.one {
+    background: #00cfff;
+    top: -180px;
+    left: -100px;
+}
+
+.glow.two {
+    background: #126dff;
+    bottom: -180px;
+    right: -100px;
+}
+
+@keyframes glowMove {
+    to { transform: translate(100px,80px) scale(1.2); }
+}
+
+/* SMOOTH LOADING */
+
+#loader {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #050a12;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+#loader.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader-logo {
+    width: 78px;
+    height: 78px;
+    border: 1px solid var(--ice);
+    border-radius: 23px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Orbitron';
+    font-size: 29px;
+    font-weight: 900;
+    letter-spacing: -3px;
+    color: var(--ice);
+    text-shadow: 0 0 20px var(--ice);
+    box-shadow: 0 0 35px #00cfff45;
+    animation: loaderPulse 2s infinite alternate;
+}
+
+@keyframes loaderPulse {
+    to {
+        box-shadow: 0 0 55px #00cfff90;
+        transform: scale(1.04);
+    }
+}
+
+.loading-title {
+    margin-top: 23px;
+    font-family: 'Orbitron';
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: white;
+}
+
+.loading-sub {
+    margin-top: 9px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #7799ad;
+}
+
+.loading-bar {
+    width: 175px;
+    height: 3px;
+    margin-top: 25px;
+    background: #182b3b;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.loading-progress {
+    width: 0%;
+    height: 100%;
+    background: var(--ice);
+    box-shadow: 0 0 15px var(--ice);
+    transition: width .15s ease;
+}
+
+/* MAIN */
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: 91%;
+    max-width: 440px;
+    padding: 31px 26px;
+    background: linear-gradient(145deg,
+        rgba(14,34,49,.97),
+        rgba(5,13,23,.98));
+    border: 1px solid #57dfff40;
+    border-radius: 25px;
+    box-shadow:
+        0 25px 80px #000a,
+        0 0 45px #00bfff15,
+        inset 0 1px 0 #ffffff12;
+
+    opacity: 0;
+    transform: translateY(20px) scale(.98);
+    transition: opacity .9s ease, transform .9s ease;
+}
+
+.container.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* BRAND */
+
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+
+.brand-icon {
+    width: 57px;
+    height: 57px;
+    flex-shrink: 0;
+    border: 1px solid #70eaff;
+    border-radius: 17px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Orbitron';
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: -3px;
+    color: #c0f6ff;
+    background: linear-gradient(145deg,#164f68,#081a29);
+    text-shadow: 0 0 15px #63eaff;
+    box-shadow: 0 0 25px #00cfff35,
+                inset 0 0 20px #00cfff20;
+}
+
+.brand-name {
+    font-family: 'Orbitron';
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    line-height: 1.4;
+    background: linear-gradient(100deg,
+        #ffffff,#8beaff,#269fff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.brand-caption {
+    color: #80a8bd;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-top: 4px;
+}
+
+/* DIVIDER */
+
+.divider {
+    height: 1px;
+    margin: 23px 0;
+    background: linear-gradient(
+        90deg,transparent,#4ddfff70,transparent
+    );
+}
+
+/* SMALL TIMER */
+
+.timer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 11px;
+}
+
+.timer-label {
+    font-size: 10px;
+    color: #91b7ca;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.timer-box {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    background: #081b28;
+    border: 1px solid #36bfe94c;
+    border-radius: 8px;
+    box-shadow: 0 0 12px #00bfff0b;
+}
+
+.timer-dot {
+    width: 5px;
+    height: 5px;
+    background: #5cf0bd;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #5cf0bd;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: .3; }
+}
+
+.timer-number {
+    color: var(--ice);
+    font-family: 'Orbitron';
+    font-size: 11px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .5px;
+}
+
+/* KEY */
+
+.key-heading {
+    font-size: 10px;
+    color: #91b7ca;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 11px;
+}
+
+.key-box {
+    min-height: 78px;
+    padding: 16px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow-wrap: anywhere;
+    word-break: break-all;
+    background: linear-gradient(135deg,#0b1e2e,#07121e);
+    border: 1px solid #45d8ff65;
+    border-radius: 13px;
+    color: #92ecff;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .6px;
+    line-height: 1.8;
+    box-shadow: inset 0 0 22px #00aaff0c;
+    transition: .3s;
+}
+
+.key-box:hover {
+    border-color: var(--ice);
+    box-shadow: 0 0 25px #00cfff30;
+}
+
+/* COPY BUTTON */
+
+.copy-btn {
+    width: 100%;
+    height: 52px;
+    margin-top: 17px;
+    border: 1px solid #9af2ff;
+    border-radius: 12px;
+    background: linear-gradient(100deg,#087eae,#17c4eb);
+    color: #04121b;
+    font-family: 'Space Grotesk';
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 5px 25px #00bfff30;
+    transition: .3s;
+}
+
+.copy-btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.15);
+    box-shadow: 0 8px 30px #00cfff65;
+}
+
+.copy-btn.success {
+    background: linear-gradient(100deg,#1acb9a,#75ffe0);
+    border-color: #9dffe6;
+}
+
+.status {
+    min-height: 16px;
+    text-align: center;
+    font-size: 11px;
+    margin-top: 15px;
+    color: #7c9eb3;
+}
+
+.footer {
+    text-align: center;
+    font-size: 9px;
+    color: #52758b;
+    letter-spacing: 2px;
+}
+
+/* ICE PARTICLES */
+
+.snow {
+    position: fixed;
+    top: -15px;
+    z-index: 1;
+    color: #a5efff;
+    text-shadow: 0 0 10px #62eaff;
+    pointer-events: none;
+    animation: snowFall linear infinite;
+    opacity: .5;
+}
+
+@keyframes snowFall {
+    to {
+        transform: translateY(110vh) translateX(40px);
+        opacity: 0;
+    }
+}
+
+@media(max-width:380px) {
+    .container { padding: 26px 17px; }
+    .brand-name { font-size: 19px; }
+    .key-box { font-size: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+</div>
+
+<!-- LOADING -->
+
+<div id="loader">
+    <div class="loader-logo">VN</div>
+    <div class="loading-title">VN HUB KEY</div>
+    <div class="loading-sub">INITIALIZING ICE SYSTEM</div>
+    <div class="loading-bar">
+        <div class="loading-progress" id="progress"></div>
+    </div>
+</div>
+
+<!-- MAIN MENU -->
+
+<div class="container" id="main">
+
+    <div class="brand">
+        <div class="brand-icon">VN</div>
+        <div>
+            <div class="brand-name">VN Hub Key</div>
+            <div class="brand-caption">ICE BLUE PREMIUM</div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- SMALL COUNTDOWN -->
+
+    <div class="timer-row">
+        <div class="timer-label">KEY EXPIRES IN</div>
+
+        <div class="timer-box">
+            <div class="timer-dot"></div>
+            <div class="timer-number" id="timer">
+                24:00:00
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="key-heading">YOUR ACCESS KEY</div>
+
+    <div class="key-box" id="key"></div>
+
+    <button class="copy-btn" id="copyButton"
+        onclick="copyKey()">
+        COPY KEY
+    </button>
+
+    <div class="status" id="status">
+        Your access key is ready.
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="footer">
+        VN HUB KEY © ICE BLUE PREMIUM
+    </div>
+
+</div>
+
+<script>
+
+/* KEY CONFIGURATION */
+
+const PREFIX = "VNHubKey";
+const SUFFIX = "kah";
+const MIDDLE_LENGTH = 29;
+const DURATION = 24 * 60 * 60 * 1000;
+const STORAGE_KEY = "vnhubkey_data";
+
+const CHARS =
+"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+
+/* CREATE KEY */
+
+function createKey() {
+    const random = new Uint8Array(MIDDLE_LENGTH);
+    crypto.getRandomValues(random);
+
+    let middle = "";
+
+    for (let i = 0; i < MIDDLE_LENGTH; i++) {
+        middle += CHARS[random[i] % CHARS.length];
+    }
+
+    return PREFIX + middle + SUFFIX;
+}
+
+/* LOAD SAVED KEY */
+
+function getKeyData() {
+    let data = null;
+
+    try {
+        data = JSON.parse(
+            localStorage.getItem(STORAGE_KEY)
+        );
+    } catch (e) {}
+
+    const valid =
+        data &&
+        typeof data.key === "string" &&
+        data.key.length === 40 &&
+        data.key.startsWith(PREFIX) &&
+        data.key.endsWith(SUFFIX) &&
+        Number.isFinite(data.expiresAt);
+
+    if (!valid || data.expiresAt <= Date.now()) {
+        data = {
+            key: createKey(),
+            expiresAt: Date.now() + DURATION
+        };
+
+        saveData(data);
+    }
+
+    return data;
+}
+
+function saveData(data) {
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(data)
+    );
+}
+
+let keyData = getKeyData();
+
+const keyElement = document.getElementById("key");
+
+function displayKey() {
+    keyElement.textContent = keyData.key;
+}
+
+displayKey();
+
+/* COUNTDOWN */
+
+function updateTimer() {
+    let remaining = keyData.expiresAt - Date.now();
+
+    if (remaining <= 0) {
+        // New key and a fresh 24-hour countdown
+        keyData = {
+            key: createKey(),
+            expiresAt: Date.now() + DURATION
+        };
+
+        saveData(keyData);
+        displayKey();
+
+        document.getElementById("status").textContent =
+            "New key successfully activated!";
+
+        document.getElementById("status").style.color =
+            "#73eaff";
+
+        const button = document.getElementById("copyButton");
+        button.textContent = "COPY KEY";
+        button.classList.remove("success");
+
+        remaining = DURATION;
+    }
+
+    const total = Math.max(0, Math.ceil(remaining / 1000));
+
+    const hours = Math.floor(total / 3600);
+    const minutes = Math.floor((total % 3600) / 60);
+    const seconds = total % 60;
+
+    document.getElementById("timer").textContent =
+        String(hours).padStart(2, "0") + ":" +
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+}
+
+updateTimer();
+setInterval(updateTimer, 250);
+
+/* COPY KEY */
+
+async function copyKey() {
+    const button = document.getElementById("copyButton");
+    const status = document.getElementById("status");
+
+    try {
+        await navigator.clipboard.writeText(keyData.key);
+        copySuccess();
+    } catch (error) {
+        const area = document.createElement("textarea");
+        area.value = keyData.key;
+        document.body.appendChild(area);
+        area.select();
+
+        const success = document.execCommand("copy");
+        area.remove();
+
+        if (success) copySuccess();
+        else {
+            status.textContent = "Copy failed. Try again.";
+            status.style.color = "#ff8585";
+        }
+    }
+
+    function copySuccess() {
+        button.textContent = "✓ COPIED SUCCESSFULLY";
+        button.classList.add("success");
+
+        status.textContent = "Your key has been copied!";
+        status.style.color = "#70f2c5";
+
+        setTimeout(() => {
+            button.textContent = "COPY KEY";
+            button.classList.remove("success");
+        }, 2500);
+    }
+}
+
+/* SMOOTH LOADING */
+
+const loader = document.getElementById("loader");
+const main = document.getElementById("main");
+const progress = document.getElementById("progress");
+
+let loading = 0;
+
+const loadingInterval = setInterval(() => {
+    loading += Math.random() * 7 + 3;
+
+    if (loading >= 100) {
+        loading = 100;
+        clearInterval(loadingInterval);
+
+        setTimeout(() => {
+            loader.classList.add("hide");
+            main.classList.add("show");
+        }, 450);
+    }
+
+    progress.style.width = loading + "%";
+
+}, 110);
+
+/* ICE PARTICLES */
+
+for (let i = 0; i < 40; i++) {
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.textContent = "✦";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize =
+        (5 + Math.random() * 9) + "px";
+
+    snow.style.animationDuration =
+        (6 + Math.random() * 10) + "s";
+
+    snow.style.animationDelay =
+        Math.random() * 10 + "s";
+
+    document.body.appendChild(snow);
+}
+
+</script>
+
+</body>
+</html>
